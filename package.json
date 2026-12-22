@@ -32,7 +32,7 @@
     "prepare": "npm run build"
   },
   "devDependencies": {
-    "oxfmt": "^0.76.0",
+    "oxfmt": "^0.83.0",
     "oxlint": "^1.91.0",
     "oxlint-tsgolint": "^7.0.2005"
   },
