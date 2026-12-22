@@ -49,9 +49,9 @@
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@types/react": "^18.3.28",
-    "@types/react-dom": "^18.3.7",
+    "@types/react-dom": "^19.3.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react-dom": "^19.3.1",
     "tsdown": "^0.23.11",
     "typescript": "^6.0.0"
   },
