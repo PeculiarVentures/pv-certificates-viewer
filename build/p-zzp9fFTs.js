@@ -1,0 +1,12 @@
+/*!
+ * © Peculiar Ventures https://peculiarventures.com/ - MIT License
+ */
+import{j as t,k as e,l as s,m as i,o as r,S as a,q as o,r as n,t as c,A as u,c as f,P as h,N as l,s as p,p as b,u as g,g as v,D as y,f as j,h as d}from"./p-DITgQdMj.js";function m(t,e,s,i){var r,a=arguments.length,o=a<3?e:null===i?i=Object.getOwnPropertyDescriptor(e,s):i;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)o=Reflect.decorate(t,e,s,i);else for(var n=t.length-1;n>=0;n--)(r=t[n])&&(o=(a<3?r(o):a>3?r(e,s,o):r(e,s))||o);return a>3&&o&&Object.defineProperty(e,s,o),o}var R;let w=R=class extends t{constructor(t){super(t),Object.setPrototypeOf(this,R.prototype)}};w=R=m([e({type:i.Set,itemType:s})],w);var I=class{version=0;subject=new r;subjectPKInfo=new a;attributes=new w;constructor(t={}){Object.assign(this,t)}};m([o({type:n.Integer})],I.prototype,"version",void 0),m([o({type:r})],I.prototype,"subject",void 0),m([o({type:a})],I.prototype,"subjectPKInfo",void 0),m([o({type:w,implicit:!0,context:0,optional:!0})],I.prototype,"attributes",void 0);var q=class{certificationRequestInfo=new I;certificationRequestInfoRaw;signatureAlgorithm=new c;signature=new ArrayBuffer(0);constructor(t={}){Object.assign(this,t)}};m([o({type:I,raw:!0})],q.prototype,"certificationRequestInfo",void 0),m([o({type:c})],q.prototype,"signatureAlgorithm",void 0),m([o({type:n.BitString})],q.prototype,"signature",void 0);
+/**
+ * @license
+ * Copyright (c) Peculiar Ventures, LLC.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+class A extends u{constructor(t){super(f(t),q),this.type="PKCS#10 Certificate Request",this.tag=h.CertificateRequestTag;const{certificationRequestInfo:e}=this.asn;this.subject=l.parse(e.subject),this.version=e.version}buildJSON(){const{certificationRequestInfo:t}=this.asn;return{type:this.type,version:this.version+1,subject:this.subject,publicKey:b(this.publicKey),signature:p(v(this.asn.signatureAlgorithm,this.asn.signature)),attributes:(t.attributes??[]).map(g)}}downloader(){return y.csr}get publicKey(){return j(this.asn.certificationRequestInfo.subjectPKInfo)}get signature(){const{signature:t,signatureAlgorithm:e}=this.asn;return{value:t,algorithm:e.algorithm}}get commonName(){return d(this.subject)}parseAttributes(){this.asn.certificationRequestInfo.attributes&&(this.attributes=this.toJSON().attributes)}}export{A as P}
